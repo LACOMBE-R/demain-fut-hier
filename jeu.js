@@ -48,7 +48,9 @@ function nuages() {
 }
 nuages(); addEventListener('resize', () => { if (!G) nuages() });
 function ouvrir() { B.classList.add('ouvre'); setTimeout(() => { $('#nuages').style.display = 'none' }, calme ? 0 : 4200) }
-$('#debut').onclick = () => { const h = /^#monde-(\d+)$/.exec(location.hash); nouvelle(h ? +h[1] : hasard()); ouvrir() };
+// Démarrer : les nuages s'écartent sur le prologue ; la partie commence quand on ouvre les yeux
+$('#debut').onclick = () => { $('#prologue').hidden = false; ouvrir(); setTimeout(() => $('#yeuxouverts').focus({ preventScroll: true, focusVisible: false }), calme ? 0 : 5000) };
+$('#yeuxouverts').onclick = () => { const h = /^#monde-(\d+)$/.exec(location.hash); $('#nuages').style.display = 'none'; nouvelle(h ? +h[1] : hasard()); $('#prologue').hidden = true };
 
 if (P) {
   const c = $('#c'), libre = () => G && !B.classList.contains('dort'), doigts = new Map; let ecart = 0, bouge = 0;
