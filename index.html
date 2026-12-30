@@ -2,48 +2,48 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Demain fut hier</title>
 <meta name="description" content="Jeu d'observation en Three.js sur une petite planète ronde. Le joueur se réveille après chaque extinction, observe le paysage en zoomant, puis complète une phrase à trous en bas de l'écran pour conseiller la génération suivante. Aplats de couleurs sur fond uni, ombres en petits points, terrain et biomes différents à chaque monde. Puzzle de déduction dans l'esprit d'Obra Dinn, prototype de gamejam.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="polices/polices.css" rel="stylesheet">
 <style>
-/* Bebas Neue pour les titres et la phrase, Barlow pour les descriptions */
-:root{--police:'Bebas Neue',Impact;--ink:#17120f;--pap:#f2e3c2;--red:#d22b1e;--ciel:#f2e3c2;--titre:#17120f}
+/* Ready Matcha (accents ajoutés par outils/accents.py) : titre, durée, phrase, boutons. IBM Plex Sans : descriptions. */
+:root{--police:'Ready Matcha';--ink:#17120f;--pap:#f2e3c2;--red:#d22b1e;--ciel:#f2e3c2;--titre:#17120f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--ciel);color:var(--ink);color-scheme:light;font:500 17px/1.45 Barlow,Arial,sans-serif;overflow:hidden}
-h1,h2,.gros{font-family:var(--police),sans-serif;font-weight:400;line-height:1.05;letter-spacing:.02em;margin:0}
+body{margin:0;background:var(--ciel);color:var(--ink);color-scheme:light;font:400 17px/1.45 'IBM Plex Sans',Arial,sans-serif;overflow:hidden}
+h1,h2,.gros{font-family:var(--police),sans-serif;font-weight:400;line-height:1.1;margin:0}#temps,#an{font-family:var(--police),sans-serif}
 p{margin:0}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:8px 14px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #vue{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
 #c{position:absolute;inset:0;width:100%;height:100%}
 #c{touch-action:none;cursor:grab}
-#bas{position:absolute;left:0;right:0;bottom:0;padding:10px 170px 22px;background:color-mix(in srgb,var(--ciel) 95%,transparent);pointer-events:none}#bas button{pointer-events:auto}
-.plein{background:var(--red);color:#fff;font:400 26px/1 var(--police),sans-serif;letter-spacing:.03em;min-height:54px;padding:10px 22px}
+#bas{position:absolute;left:0;right:0;bottom:0;padding:10px 215px 22px;background:color-mix(in srgb,var(--ciel) 95%,transparent);pointer-events:none}#bas button{pointer-events:auto}
+.plein{background:var(--red);color:#fff;font:400 23.04px/1 var(--police),sans-serif;min-height:54px;padding:10px 22px}
 .plein:disabled{background:none;box-shadow:inset 0 0 0 3px var(--ink);color:var(--ink);cursor:default}
 #carte{position:absolute;background:var(--pap)}
 #carte[hidden],#bulle[hidden],#cible[hidden]{display:none}
-#bulle{position:absolute;left:0;top:0;max-width:min(290px,calc(100% - 20px));background:var(--ink);color:var(--pap);padding:10px 14px 12px;pointer-events:none;font-size:17px;line-height:1.35}#bulle b{display:block;font:400 24px/1.1 var(--police),sans-serif;margin-bottom:3px}
+#bulle{position:absolute;left:0;top:0;max-width:min(290px,calc(100% - 20px));background:var(--ink);color:var(--pap);padding:10px 14px 12px;pointer-events:none;font-size:17px;line-height:1.35}#bulle b{display:block;font:400 20.16px/1.2 var(--police),sans-serif;margin-bottom:4px}
 #cible{position:absolute;left:0;top:0;border:2px solid #fff;outline:2px solid var(--ink);border-radius:50%;pointer-events:none}
-#ligne{color:var(--titre);font-size:clamp(28px,3.3vw,42px);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;line-height:1.2}
+#ligne{color:var(--titre);font-size:clamp(24px,2.78vw,35.52px);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;line-height:1.2}
 #phrase{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
 #phrase button{font:inherit;min-width:120px;min-height:52px;padding:0 6px;border-bottom:3px solid var(--titre);text-align:center}
 #phrase button[aria-expanded=true]{border-bottom-width:7px}
 #phrase .plein{background:var(--titre);color:var(--ciel);font-size:.8em;padding:0 20px;border:0;min-height:52px;margin-left:8px}
-#temps{position:absolute;right:20px;bottom:20px;background:var(--ink);color:var(--pap);padding:12px 18px 8px;font-size:44px;line-height:1;white-space:nowrap}
+#temps{position:absolute;right:20px;bottom:20px;background:var(--ink);color:var(--pap);padding:12px 18px;font-size:41.04px;line-height:1;white-space:nowrap}
 #mots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px;margin-bottom:8px}
-#mots button{color:var(--ciel);background:var(--titre);font:400 24px/1 var(--police),sans-serif;letter-spacing:.03em;min-height:48px}
+#mots button{color:var(--ciel);background:var(--titre);font:400 20.16px/1 var(--police),sans-serif;min-height:48px}
 #mots button:hover{background:var(--ink);color:var(--pap)}
 #actifs{z-index:1;color:var(--titre);position:absolute;left:24px;bottom:28px;list-style:none;margin:0;padding:0;font-weight:600;max-width:220px}
 #actifs button{font-weight:600;padding:4px 0}#actifs button:hover{text-decoration:line-through}
 #actifs.raye button{text-decoration:underline}
 .r{display:flex;gap:10px;flex-wrap:wrap}.r button{flex:1}
 #carte{left:24px;bottom:24px;width:min(440px,calc(100% - 32px));padding:22px 24px;display:grid;gap:14px}
-#carte h2{font-size:clamp(36px,5vw,56px)}
+#carte h2{font-size:clamp(34.2px,4.56vw,50.16px)}
 /* menu : un ciel de nuages qui s'écarte sur la planète */
 #nuages{position:absolute;inset:0;overflow:hidden}#ciel{position:absolute;inset:0;width:100%;height:100%}
 #ciel .g,#ciel .d{transition:transform 3.8s cubic-bezier(.6,0,.35,1)}#fond{transition:opacity 1.2s .5s}.ouvre #fond{opacity:0}
 #menu{position:absolute;inset:0;display:grid;align-content:start;justify-items:center;gap:26px;padding-top:18vh!important;text-align:center;color:#f2e3c2;padding:20px;transition:opacity .35s}
-#menu h1{font:400 clamp(64px,13.5vw,190px)/.88 var(--police),sans-serif;letter-spacing:.01em}
-#aide{text-align:center}#menu .plein{background:#17120f;color:#f2e3c2;font-size:32px;min-height:64px;padding:8px 34px 4px}#menu .plein:hover{background:#f2e3c2;color:#17120f}
+#menu h1{font:400 min(10.72vw,171px)/1 var(--police),sans-serif}
+#aide{text-align:center}#menu .plein{background:#17120f;color:#f2e3c2;font-size:26.88px;min-height:64px;padding:8px 34px}#menu .plein:hover{background:#f2e3c2;color:#17120f}
 .ouvre #nuages{pointer-events:none}.ouvre #menu{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .ouvre #ciel .g{transform:translateX(-110vw)}.ouvre #ciel .d{transform:translateX(110vw)}
 .ouvre #yeux{animation:none!important}.ouvre #bas{animation-delay:3s!important}
@@ -56,12 +56,12 @@ summary{cursor:pointer;min-height:32px;font-weight:600}
 .dort #yeux{animation:ferme 1.1s ease-in both}
 @keyframes ouvre{0%,8%{--o:0vmax}26%{--o:9vmax;animation-timing-function:ease-in}34%{--o:0vmax}40%{--o:0vmax;animation-timing-function:cubic-bezier(.45,0,.4,1)}70%{--o:26vmax;animation-timing-function:ease-in}99%{--o:150vmax}100%{--o:300vmax}}
 @keyframes ferme{0%{--o:110vmax}100%{--o:0vmax}}
-#an{position:absolute;inset:0;display:grid;place-items:center;color:var(--pap);font-size:clamp(48px,11vw,120px);opacity:0;pointer-events:none;transition:opacity .4s}
+#an{position:absolute;inset:0;display:grid;place-items:center;color:var(--pap);font-size:clamp(50.16px,11.4vw,125.4px);opacity:0;pointer-events:none;transition:opacity .4s}
 .dort #temps,.intro #temps{display:none}.fin #actifs{display:none}
 .dort #an{opacity:1;transition-delay:.9s}
 .reveil #bas{animation:vient .8s 3.6s both}@keyframes vient{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#ciel *{transition:none!important}.reveil #yeux,.reveil #bas{animation:none}.dort #yeux{animation:none;--o:0vmax}}
-@media(max-width:600px){#menu h1{font-size:33vw}.choix #temps,.choix #actifs{display:none}#bas{padding:0 14px 14px}#actifs{left:16px;bottom:194px;font-size:14px}#temps{right:14px;bottom:190px;padding:9px 12px 6px;font-size:30px}.fin #temps{bottom:auto;top:14px}#carte{left:16px;bottom:16px}#phrase{gap:4px 10px}#phrase button{min-width:84px;min-height:46px}#mots button{font-size:21px;padding:6px 12px}}
+@media(max-width:600px){#menu h1{font-size:22.8vw}.choix #temps,.choix #actifs{display:none}#bas{padding:0 14px 14px}#actifs{left:16px;bottom:194px;font-size:14px}#ligne{font-size:22.08px}#phrase .plein{margin-left:0;padding:0 14px}#temps{right:14px;bottom:206px;padding:9px 12px;font-size:28.5px}.fin #temps{bottom:auto;top:14px}#carte{left:16px;bottom:16px}#phrase{gap:4px 10px}#phrase button{min-width:84px;min-height:46px}#mots button{font-size:17.28px;padding:6px 12px}}
 </style></head><body class="intro">
 <main id="vue">
 <canvas id="c" role="img" aria-label="Petite planète. Glisser pour la tourner, molette ou pincement pour zoomer."></canvas>

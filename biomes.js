@@ -1,13 +1,13 @@
 /* Biomes et tirage du terrain. Tout dépend de la seed, rien du simulateur.
-   Couleurs d'origine du mood board.
+   Couleurs d'origine du mood board, sauf la mer : bleue à la demande de Rémi (encre à l'origine).
    MELANGE : false = un biome par planète, true = un biome par lieu. */
 {
 const MELANGE = true;
 const BIOMES = [
-  { nom: 'tempéré', relief: 'terrasse', veg: 'cone', maison: 'pignon', ciel: '#f2e3c2', terre: '#d22b1e', sombre: '#a81c14', pts: '#520b08', clair: '#f2e3c2', moyen: '#ddb878', ink: '#17120f', rouge: '#d22b1e', acc: '#efa022', eau: '#2c6e7a', feuille: '#efa022' },
-  { nom: 'aride', relief: 'mesa', veg: 'cactus', maison: 'cube', ciel: '#1f5a6b', terre: '#e2a93b', sombre: '#c98a20', pts: '#7a4a0e', clair: '#f4e9cf', moyen: '#ebcb8b', ink: '#10242e', rouge: '#c9301f', acc: '#c9412b', eau: '#3e8c9c', feuille: '#1f7a6b' },
-  { nom: 'polaire', relief: 'pic', veg: 'cone', maison: 'aigu', ciel: '#d8452b', terre: '#e6ece8', sombre: '#b9ccd0', pts: '#5e8796', clair: '#ffffff', moyen: '#9fb9c2', ink: '#14303f', rouge: '#d22b1e', acc: '#5e93a6', eau: '#5e93a6', feuille: '#2f6477' },
-  { nom: 'marécage', relief: 'butte', veg: 'rond', maison: 'pilotis', ciel: '#f0b23a', terre: '#3f7358', sombre: '#2c5744', pts: '#143529', clair: '#efe6c4', moyen: '#a9b98a', ink: '#0f2620', rouge: '#d8452b', acc: '#d8452b', eau: '#7fb3a2', feuille: '#8fb35a' }];
+  { nom: 'tempéré', relief: 'terrasse', veg: 'cone', maison: 'pignon', ciel: '#f2e3c2', terre: '#d22b1e', sombre: '#a81c14', pts: '#520b08', clair: '#f2e3c2', moyen: '#ddb878', ink: '#17120f', rouge: '#d22b1e', acc: '#efa022', eau: '#2c6e7a', mer: '#1f4e86', feuille: '#efa022' },
+  { nom: 'aride', relief: 'mesa', veg: 'cactus', maison: 'cube', ciel: '#1f5a6b', terre: '#e2a93b', sombre: '#c98a20', pts: '#7a4a0e', clair: '#f4e9cf', moyen: '#ebcb8b', ink: '#10242e', rouge: '#c9301f', acc: '#c9412b', eau: '#3e8c9c', mer: '#173a70', feuille: '#1f7a6b' },
+  { nom: 'polaire', relief: 'pic', veg: 'cone', maison: 'aigu', ciel: '#d8452b', terre: '#e6ece8', sombre: '#b9ccd0', pts: '#5e8796', clair: '#ffffff', moyen: '#9fb9c2', ink: '#14303f', rouge: '#d22b1e', acc: '#5e93a6', eau: '#5e93a6', mer: '#22558a', feuille: '#2f6477' },
+  { nom: 'marécage', relief: 'butte', veg: 'rond', maison: 'pilotis', ciel: '#f0b23a', terre: '#3f7358', sombre: '#2c5744', pts: '#143529', clair: '#efe6c4', moyen: '#a9b98a', ink: '#0f2620', rouge: '#d8452b', acc: '#d8452b', eau: '#7fb3a2', mer: '#1d5480', feuille: '#8fb35a' }];
 window.terrain = seed => {
   const r = SIM.rng(seed * 7919 + 13), u = (a, b) => a + (b - a) * r(), un = t => t[Math.floor(r() * t.length)], ordre = [0, 1, 2, 3, 4];
   const base = un(BIOMES); for (let i = 4; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ordre[i], ordre[j]] = [ordre[j], ordre[i]] }
