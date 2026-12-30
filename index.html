@@ -46,21 +46,25 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-he
 #aide{text-align:center}#menu .plein{background:#17120f;color:#f2e3c2;font-size:26.88px;min-height:64px;padding:8px 34px}#menu .plein:hover{background:#f2e3c2;color:#17120f}
 .ouvre #nuages{pointer-events:none}.ouvre #menu{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .ouvre #ciel .g{transform:translateX(-110vw)}.ouvre #ciel .d{transform:translateX(110vw)}
-.ouvre #yeux{animation:none!important}.ouvre #bas{animation-delay:3s!important}
+/* prologue : écran noir derrière les nuages, avant la première ouverture des yeux */
+#prologue{position:absolute;inset:0;background:#17120f;color:#f2e3c2;display:grid;align-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;font-size:clamp(18px,1.6vw,21px)}#prologue[hidden]{display:none}
+#prologue h2{font-size:clamp(32px,4.4vw,54px)}#prologue p{max-width:32em;margin-bottom:22px}#prologue .plein:hover{background:#f2e3c2;color:#17120f}
+#prologue>*{opacity:0}@keyframes parait{to{opacity:1}}.ouvre #prologue>*{animation:parait .9s both}.ouvre #prologue>:nth-child(1){animation-delay:1.6s}.ouvre #prologue>:nth-child(2){animation-delay:2.1s}.ouvre #prologue>:nth-child(3){animation-delay:3.4s}.ouvre #prologue>:nth-child(4){animation-delay:3.9s}.ouvre #prologue>:nth-child(5){animation-delay:5s}
 #aide{color:var(--titre);font-size:19px;align-self:center}
 summary{cursor:pointer;min-height:32px;font-weight:600}
 .dort #bas,.dort #actifs,.intro #temps,.intro #bas,.fin #bas,.intro #actifs{display:none}
 @property --o{syntax:'<length>';inherits:false;initial-value:300vmax}
 #yeux{position:absolute;inset:0;pointer-events:none;--o:300vmax;background:radial-gradient(ellipse 130vmax var(--o) at 50% 50%,transparent 84%,var(--ink) 100%)}
-.reveil #yeux{animation:ouvre 5s both}
+.reveil #yeux{animation:ouvre 3.2s both}
 .dort #yeux{animation:ferme 1.1s ease-in both}
 @keyframes ouvre{0%,8%{--o:0vmax}26%{--o:9vmax;animation-timing-function:ease-in}34%{--o:0vmax}40%{--o:0vmax;animation-timing-function:cubic-bezier(.45,0,.4,1)}70%{--o:26vmax;animation-timing-function:ease-in}99%{--o:150vmax}100%{--o:300vmax}}
 @keyframes ferme{0%{--o:110vmax}100%{--o:0vmax}}
 #an{position:absolute;inset:0;display:grid;place-items:center;color:var(--pap);font-size:clamp(50.16px,11.4vw,125.4px);opacity:0;pointer-events:none;transition:opacity .4s}
 .dort #temps,.intro #temps{display:none}.fin #actifs{display:none}
 .dort #an{opacity:1;transition-delay:.9s}
-.reveil #bas{animation:vient .8s 3.6s both}@keyframes vient{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){#ciel *{transition:none!important}.reveil #yeux,.reveil #bas{animation:none}.dort #yeux{animation:none;--o:0vmax}}
+.reveil #bas{animation:vient .8s 2.3s both}@keyframes vient{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#ciel *{transition:none!important}.reveil #yeux,.reveil #bas{animation:none}.ouvre #prologue>*{animation-delay:0s!important;animation-duration:.01s}.dort #yeux{animation:none;--o:0vmax}}
+@media(max-width:820px){#bas{padding:0 14px 14px}#temps{right:14px;bottom:150px}}
 @media(max-width:600px){#menu h1{font-size:22.8vw}.choix #temps,.choix #actifs{display:none}#bas{padding:0 14px 14px}#actifs{left:16px;bottom:194px;font-size:14px}#ligne{font-size:22.08px}#phrase .plein{margin-left:0;padding:0 14px}#temps{right:14px;bottom:206px;padding:9px 12px;font-size:28.5px}.fin #temps{bottom:auto;top:14px}#carte{left:16px;bottom:16px}#phrase{gap:4px 10px}#phrase button{min-width:84px;min-height:46px}#mots button{font-size:17.28px;padding:6px 12px}}
 </style></head><body class="intro">
 <main id="vue">
@@ -71,6 +75,10 @@ summary{cursor:pointer;min-height:32px;font-weight:600}
 <div id="cible" hidden></div><div id="bulle" role="status" hidden></div>
 <div id="yeux"></div><div id="an" class="gros"></div>
 <section id="carte" hidden></section>
+<section id="prologue" aria-label="Introduction" hidden>
+<h2>Vous êtes le Veilleur</h2><p>Vous vous réveillez après chaque extinction. Ceux qui vivaient ici, vous ne les verrez jamais : il ne reste que leurs traces.</p>
+<h2>Votre mission</h2><p>Comprenez leur chute, puis laissez un conseil à la génération suivante. Vous avez sept réveils pour qu’une génération tienne 1000 ans.</p>
+<button class="plein" id="yeuxouverts">Ouvrir les yeux</button></section>
 <div id="nuages"><svg id="ciel" aria-hidden="true"></svg><div id="menu"><h1>Demain fut hier</h1><button class="plein" id="debut">Démarrer</button></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
