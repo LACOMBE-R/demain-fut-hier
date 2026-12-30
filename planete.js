@@ -21,9 +21,9 @@ vec3 v3(vec3 p){return vec3(vn(p),vn(p+7.3),vn(p+15.1))-.5;}
   const sc = new T.Scene, glob = new T.Group, cam = new T.PerspectiveCamera(28, 1, 1, 60); sc.add(glob);
   const vec = n => ({ value: Array.from({ length: n }, () => C('#000')) });
   const sol = new T.Mesh(new T.SphereGeometry(R, 200, 120), new T.ShaderMaterial({
-    uniforms: { ...U, uC: { value: REG.map(r => r.c) }, uS: vec(5), uRay: { value: [0, 0, 0, 0, 0] }, uO: { value: Array.from({ length: 6 }, () => new T.Vector4(0, 0, 1, -9)) }, uRv: { value: new T.Vector4 }, uDec: { value: V() }, uCat: { value: new T.Vector4(0, 0, 1, -9) }, uCat2: { value: V(0, 0, 1) }, uAxe: { value: V(0, 1, 0) }, uTyp: { value: 0 }, uFor: { value: C('#000') }, uSec: { value: 0 }, uTer: { value: C(BOUE) }, uBra: { value: C('#000') }, uNei: { value: C(NEIGE) }, uGla: { value: C(GLACE) }, uPap: { value: C('#000') }, uMoy: { value: C('#000') }, uEau: { value: C('#000') }, ue: { value: REG[1].e }, un: { value: REG[1].n } },
+    uniforms: { ...U, uC: { value: REG.map(r => r.c) }, uS: vec(5), uRay: { value: [0, 0, 0, 0, 0] }, uO: { value: Array.from({ length: 6 }, () => new T.Vector4(0, 0, 1, -9)) }, uRv: { value: new T.Vector4 }, uDec: { value: V() }, uCat: { value: new T.Vector4(0, 0, 1, -9) }, uCat2: { value: V(0, 0, 1) }, uAxe: { value: V(0, 1, 0) }, uTyp: { value: 0 }, uFor: { value: C('#000') }, uSec: { value: 0 }, uTer: { value: C(BOUE) }, uBra: { value: C('#000') }, uMer: { value: C('#000') }, uNei: { value: C(NEIGE) }, uGla: { value: C(GLACE) }, uPap: { value: C('#000') }, uMoy: { value: C('#000') }, uEau: { value: C('#000') }, ue: { value: REG[1].e }, un: { value: REG[1].n } },
     vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: NO + PT + `varying vec3 vP;uniform vec3 uLb,uFor,uC[5],uS[5],uDec,uPap,uMoy,uEau,uTer,uSom,ue,un,uCat2,uAxe;uniform vec3 uBra,uNei,uGla;uniform vec4 uO[6],uRv,uCat;uniform float uRay[5],uSec,uTyp;
+    fragmentShader: NO + PT + `varying vec3 vP;uniform vec3 uLb,uFor,uC[5],uS[5],uDec,uPap,uMoy,uEau,uTer,uSom,ue,un,uCat2,uAxe;uniform vec3 uMer,uBra,uNei,uGla;uniform vec4 uO[6],uRv,uCat;uniform float uRay[5],uSec,uTyp;
 float joint(vec3 p){vec3 i=floor(p),f=fract(p),mr=vec3(0.);float m=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),r=g+.5+.8*v3((i+g)*1.7)-f;float d=dot(r,r);if(d<m){m=d;mr=r;}}
 float e=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),r=g+.5+.8*v3((i+g)*1.7)-f;if(dot(mr-r,mr-r)>1e-4)e=min(e,dot(.5*(mr+r),normalize(r-mr)));}return e;}
 void main(){vec3 n=normalize(vP),nd=n+uDec,fin=v3(nd*26.)*.022,q=normalize(n+v3(nd*2.6)*.4+fin);float bd=9.;vec3 c=vec3(0.);int id=0;
@@ -45,7 +45,7 @@ else if(uTyp<4.5)k=uTer;
 else if(uTyp<5.5){k=mix(uInk,rv<0.?uPap:uMoy,fi*(1.-bz));if(rv<9.)k=mix(uInk,k,smoothstep(.004,.004+wr,abs(rv)));}
 else {float a=dot(n,uAxe)*13.,l=floor(a),e=abs(fract(a)-.5),we=fwidth(a);vec3 tr=cross(uAxe,uCat.xyz);float g=fract(dot(n,tr)*4.+h3(vec3(l,3.,7.)));k=mix(uMoy,uInk,max(bz,g<.5?smoothstep(.045+we,.045,e):0.));}
 c=mix(k,c,dz);}
-vec3 o=mix(uInk,uPap,smoothstep(-.013-w,-.013+w,oc));o=mix(o,c,smoothstep(-w,w,oc));if(uTyp>2.5&&uTyp<3.5&&oc<0.)o=mix(mix(uGla,uNei,smoothstep(-.02-w,-.02+w,oc)),o,dz);
+vec3 o=mix(uMer,uPap,smoothstep(-.013-w,-.013+w,oc));o=mix(o,c,smoothstep(-w,w,oc));if(uTyp>2.5&&uTyp<3.5&&oc<0.)o=mix(mix(uGla,uNei,smoothstep(-.02-w,-.02+w,oc)),o,dz);
 if(dot(n,uLb)<.0&&pts()>.5)o=mix(uInk,uOmb,smoothstep(-.013-w,-.013+w,oc));gl_FragColor=vec4(o,1.);}` }));
   glob.add(sol);
 
@@ -84,6 +84,8 @@ if(dot(n,uLb)<.0&&pts()>.5)o=mix(uInk,uOmb,smoothstep(-.013-w,-.013+w,oc));gl_Fr
     for (const [x, l, y, q] of [[-.2, .24, .36, .72], [.22, .22, .5, .36]]) B.add(box, etat === 'vivant' ? b.acc : b.ink, [x * w, haut + h * y, d / 2 + .003], [l * w, h * q, .006]);
     const gel = etat === 'froid'; if (t !== 'cube') { B.add(toitG, toit, [0, haut + h, 0], [w * 1.12, rh, d * 1.2]); if (gel) B.add(toitG, NEIGE, [0, haut + h + rh * .62, 0], [w * 1.16, rh * .44, d * .54]) } else if (gel) B.add(box, NEIGE, [0, h + .03, 0], [w * 1.04, .06, d * 1.04], [0, 0, 0], GLACE);
     B.base.copy(bas); if (gel) { B.add(ball, GLACE, [-w * .5, 0, d * .5], [.22, .09, .15]); B.add(ball, GLACE, [w * .5, 0, -d * .2], [.18, .11, .17]) } };
+  const poisson = (B, c, s) => { B.add(ball, c, [0, .01, 0], [.17 * s, .02, .07 * s]); B.add(brin, c, [-.19 * s, .01, 0], [.09 * s, .14 * s, .015], [1.571, 0, -1.571]) };
+  const arete = (B, c) => { B.add(box, c, [0, .015, 0], [.36, .02, .025]); B.add(ball, c, [.21, .015, 0], [.07, .02, .055]); for (const [x, l] of [[.09, .17], [0, .15], [-.09, .11]]) B.add(box, c, [x, .015, 0], [.025, .02, l]); B.add(box, c, [-.18, .015, 0], [.025, .02, .13]) };
   const barque = (B, b) => { B.add(ball, b.rouge, [0, .05, 0], [.27, .09, .1], [.15, 0, .1]); B.add(ball, b.ink, [0, .09, 0], [.21, .06, .07], [.15, 0, .1]); B.add(box, b.clair, [.02, .15, 0], [.04, .02, .16]) };
   const tronc = (B, i) => { B.add(cyl, i, [0, .26, 0], [.035, .54, .035], [0, 0, .08]); B.add(cyl, i, [.07, .36, 0], [.02, .22, .02], [0, 0, -.8]); B.add(cyl, i, [-.08, .44, 0], [.017, .18, .017], [0, 0, .8]) };
   const congere = (B, s, c = NEIGE) => { B.add(ball, c, [0, 0, 0], [.27 * s, .13 * s, .19 * s]); B.add(ball, c, [.2 * s, 0, .1 * s], [.15 * s, .08 * s, .13 * s]) };
@@ -107,14 +109,14 @@ if(dot(n,uLb)<.0&&pts()>.5)o=mix(uInk,uOmb,smoothstep(-.013-w,-.013+w,oc));gl_Fr
     (B, k, b) => VEG[k.veg](B, k, b.ink),
     (B, k, b) => { for (const [x, h, q] of [[-.07, .3, -.15], [0, .42, 0], [.07, .26, .18]]) B.add(brin, k.feuille, [x, h / 2, 0], [.04, h, .04], [0, 0, -q]) },
     (B, k, b) => { for (let i = 0; i < 3; i++) B.add(box, k.ble || (k.nom === 'aride' ? b.clair : '#efa022'), [0, .05, (i - 1) * .13], [.42, .11, .055]) },
-    null, // côte : séchoirs retirés à la demande de Rémi, remplaçant à choisir
+    null, // côte : poissons en mer, voir pecher()
     (B, k, b) => { B.add(ball, k.feuille, [0, .1, 0], [.15, .14, .15]); for (const [x, y, z] of [[-.08, .19, .08], [.03, .22, .07], [-.02, .13, .145]]) B.add(ball, b.rouge, [x, y, z], [.03, .03, .03]) }];
 
   let mers = [];
   const enMer = (d, m) => mers.some(o => Math.acos(Math.min(1, d.dot(o.c))) < o.r + m), lieuDe = d => { let b = 0, z = 9; REG.forEach((g, l) => { const a = Math.acos(Math.min(1, d.dot(g.c))) - Z.lieux[l].rayon; if (a < z) { z = a; b = l } }); return [b, z] };
   function poser(seed) {
     if (Z && Z.seed === seed) return; Z = terrain(seed); habiller(Z.base); const u = sol.material.uniforms, b = Z.base, v = Z.riviere;
-    U.uInk.value.set(b.ink); U.uOmb.value.set(b.pts); u.uPap.value.set(b.clair); u.uMoy.value.set(b.moyen); u.uFor.value.set(Z.lieux[0].biome.sombre); u.uBra.value.set(b.acc); u.uEau.value.set(b.eau); u.uDec.value.set(...Z.decal); u.uRv.value.set(v.amp * .8, v.freq * .7, v.ph, v.larg * .8);
+    U.uInk.value.set(b.ink); U.uOmb.value.set(b.pts); u.uPap.value.set(b.clair); u.uMoy.value.set(b.moyen); u.uFor.value.set(Z.lieux[0].biome.sombre); u.uBra.value.set(b.acc); u.uMer.value.set(b.mer); u.uEau.value.set(b.eau); u.uDec.value.set(...Z.decal); u.uRv.value.set(v.amp * .8, v.freq * .7, v.ph, v.larg * .8);
     Z.lieux.forEach((z, l) => { const g = REG[l], q = Math.cos(z.la), k = z.biome; g.lo = z.lo; g.la = z.la; g.b = k; g.c.set(Math.sin(z.lo) * q, Math.sin(z.la), Math.cos(z.lo) * q); g.e.set(Math.cos(z.lo), 0, -Math.sin(z.lo)); g.n.copy(g.c).cross(g.e); u.uRay.value[l] = z.rayon; u.uS.value[l].set(k.terre) });
     // océans : un au sud de la côte, un à l'embouchure de la rivière, le reste au hasard loin des lieux
     const r = SIM.rng(seed * 131 + 7); mers = [{ c: ici(REG[3], 0, -2.7), r: .4 + r() * .12 }, { c: ici(REG[1], 2.6, .1), r: .2 + r() * .08 }];
@@ -141,7 +143,7 @@ if(dot(n,uLb)<.0&&pts()>.5)o=mix(uInk,uOmb,smoothstep(-.013-w,-.013+w,oc));gl_Fr
     const libre = m => { const y = x() * 2 - 1, a = x() * 6.283, q = Math.sqrt(1 - y * y), d = V(Math.cos(a) * q, y, Math.sin(a) * q), [l, z] = lieuDe(d); return enMer(d, m) || z < .02 || cata && d.angleTo(cata.c0) < cata.ray + .1 || bosses.some(o => o.c.distanceTo(d) < .5) ? null : [d, l] };
     for (let i = 0; i < 700 && semis.length < 2; i++) { const t = x(), v = libre(.2); if (!v) continue; const [d, l] = v, o = { c: d, ray: .45 + t * .2, haut: H[REG[l].b.relief] * (.5 + t * .2), type: REG[l].b.relief, dec: i * 7 + 3 }; semis.push(o); lever(o, l) }
     // arbres isolés entre les lieux
-    for (let i = 0, n = 0; i < 700 && n < 8; i++) { const v = libre(.06); if (!v || semis.arbres?.some(d => d.angleTo(v[0]) < .3)) continue; (semis.arbres ||= []).push(v[0]); poseD(B, v[0], x() - .5, .9 + x() * .4); VEG[REG[v[1]].b.veg](B, REG[v[1]].b, b.ink); n++ }
+    for (let i = 0, n = 0; i < 700 && n < 8; i++) { const v = libre(.15); if (!v || semis.arbres?.some(d => d.angleTo(v[0]) < .3)) continue; (semis.arbres ||= []).push(v[0]); poseD(B, v[0], x() - .5, .9 + x() * .4); VEG[REG[v[1]].b.veg](B, REG[v[1]].b, b.ink); n++ }
     // sentier du village au lieu de récolte
     if (res.mange !== res.vit) { const a = ici(vit, .2, -.2), z = ici(REG[res.mange], 0, 0), n = Math.round(a.angleTo(z) / .075), t = X.sentier(res.mange); for (let i = 3; i < n - 2; i++) { const d = a.clone().lerp(z, i / n).normalize(); if (enMer(d, .03)) continue; const s = a.clone().lerp(z, (i + 1) / n).normalize(); poseD(B, d, 0, 1); const o = s.sub(d), M = B.base.clone().invert(), q = o.transformDirection(M); B.add(box, b.clair, [0, .006, 0], [.12, .012, .045], [0, Math.atan2(-q.z, q.x), 0]); if (i % 2) note(d, .02, .13, t) } }
     REG.forEach((g, l) => {
@@ -163,6 +165,11 @@ if(dot(n,uLb)<.0&&pts()>.5)o=mix(uInk,uOmb,smoothstep(-.013-w,-.013+w,oc));gl_Fr
         else if (w.h === 'incendie') { B.add(cyl, b.ink, [0, .004, 0], [.24, .01, .2]); tronc(B, b.moyen) } else if (w.h === 'froid') congere(B, f > 1 ? 1.35 : .9);
         else { B.base.multiply(M4([0, 0, 0], [1.05, 1.05, 1.05], [0, 0, 0])); B.add(cyl, b.ink, [0, .12, 0], [.06, .26, .06]); B.add(ball, k.feuille, [0, .42, 0], [.25, .21, .25]); B.add(ball, k.feuille, [.16, .3, .05], [.15, .12, .15]) }
         pris.push([x, y, .45]); dit(g, x, y, .22, w.h ? .28 : .4, t) } }
+      // côte : le banc se lit au large, ce qui a été pêché reste en arêtes sur la plage
+      if (l === 3) { const riche = l === W.fertile, niv = riche ? 2 : w.g >= .5 ? 1 : 0, nb = [5, 8, 15][niv], reste = l === res.mange ? res.reste : 1, vus = Math.round(nb * reste), mer = [];
+        for (let i = 0; i < 900 && mer.length < nb; i++) { const x = (r() - .5) * 2.6, y = -1 - r() * 2.4, d = ici(g, x, y); if (!enMer(d, -.12) || mer.some(q => Math.hypot(x - q[0], y - q[1]) < (riche ? .3 : .4))) continue; mer.push([x, y]); if (mer.length > vus) continue;
+          at(g, x, y, .25 + (r() - .5) * .35); poisson(B, cs === 'froid' && d.angleTo(cata.c0) < cata.ray ? b.ink : b.clair, [.75, 1, 1.05][niv]); dit(g, x, y, .02, .24, X.res[3][niv]) }
+        if (reste < 1) for (let i = 0, n = 0; i < 300 && n < (reste < .5 ? 6 : 3); i++) { const a = r() * 6.283, q = Math.sqrt(r()) * 1.1, x = Math.cos(a) * q, y = Math.sin(a) * q; if (enMer(ici(g, x, y), .08) || pris.some(p => Math.hypot(x - p[0], y - p[1]) < p[2])) continue; pris.push([x, y, .45]); n++; at(g, x, y, r() * 6.283); arete(B, noir ? b.clair : b.ink); dit(g, x, y, .02, .26, X.vide[3]) } }
       // ressources : denses si le lieu est inépuisable, clairsemées sinon ; ce qui a été pris a disparu
       const plein = l === W.fertile, nb = !RES[l] ? 0 : plein ? 11 : 6, reste = l === res.mange ? res.reste : 1, niv = plein ? 2 : w.g >= .5 ? 1 : 0; let n = 0;
       for (let i = 0; i < 300 && n < nb; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * 1.22, x = Math.cos(a) * q, y = Math.sin(a) * q; if (pris.some(p => Math.hypot(x - p[0], y - p[1]) < p[2]) || (l === 1 && Math.abs(y / R - Z.riviere.amp * .8 * Math.sin(x / R * Z.riviere.freq * .7 + Z.riviere.ph)) < Z.riviere.larg * .8 + .03) || enMer(ici(g, x, y), .1)) continue; pris.push([x, y, plein ? .33 : .46]);

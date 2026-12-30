@@ -31,9 +31,9 @@ window.TEXTES = {
     [['Arbres clairsemés', 'De vieux troncs. Presque aucune jeune pousse.'], ['Arbres et jeunes pousses', 'La forêt repousse, mais lentement.'], ['Forêt dense', 'Pour un arbre tombé, trois repoussent.']],
     [['Roseaux rares', 'Un filet d’eau, bas en toute saison.'], ['Roseaux', 'La rivière se remplit, mais lentement.'], ['Roseaux serrés', 'Une source vive. Le niveau ne baisse jamais.']],
     [['Blé maigre', 'La terre est pâle, les épis sont vides.'], ['Blé clairsemé', 'La terre est bonne, mais elle met du temps à se refaire.'], ['Blé dense', 'Terre noire et profonde. Il se ressème tout seul.']],
-    [['Séchoirs à poisson', 'Quelques petits poissons. Pas un seul adulte.'], ['Séchoirs à poisson', 'Des poissons de taille moyenne. Les bancs se refont, mais lentement.'], ['Séchoirs pleins', 'Les bancs sont si denses que l’eau en est sombre.']],
+    [['Poissons rares', 'Quelques petits poissons. Pas un seul adulte.'], ['Banc de poissons', 'Des poissons de taille moyenne. Les bancs se refont, mais lentement.'], ['Bancs serrés', 'Les poissons sont si nombreux que l’eau en brille.']],
     [['Buissons rares', 'Peu de baies, sur du bois sec.'], ['Buissons', 'Les baies reviennent, mais lentement.'], ['Buissons chargés', 'Les baies tombent au sol sans être cueillies.']]],
-  vide: [['Souches', 'La forêt a été rasée. Plus rien ne tient la terre.'], ['Roseaux secs', 'L’eau n’est pas revenue.'], ['Sillons vides', 'Semés, resemés, puis abandonnés.'], ['Séchoirs vides', 'Les filets pendent. Plus rien à y mettre.'], ['Buissons nus', 'Cueillis jusqu’à la dernière branche.']],
+  vide: [['Souches', 'La forêt a été rasée. Plus rien ne tient la terre.'], ['Roseaux secs', 'L’eau n’est pas revenue.'], ['Sillons vides', 'Semés, resemés, puis abandonnés.'], ['Arêtes', 'Des restes de poissons, de plus en plus petits.'], ['Buissons nus', 'Cueillis jusqu’à la dernière branche.']],
   // signes naturels des lieux où ils ne vivaient pas
   signe: {
     inondation: f => ['Marque de crue', f > 1 ? 'La ligne de sel est plus haute qu’un toit.' : 'La ligne de sel arrive au genou.'],
